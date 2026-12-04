@@ -22,3 +22,25 @@ The saved 15-epoch CPU results used in the report are available below.
 | --- | ---: | --- | --- | --- |
 | MLP | 57.98% | [JSON](outputs/mlp_full/mlp_summary.json) | [CSV](outputs/mlp_full/mlp_hyperparam_search.csv) | [PNG](outputs/mlp_full/mlp_first_layer_weights.png) |
 | CNN | 74.67% | [JSON](outputs/cnn_full/cnn_summary.json) | [CSV](outputs/cnn_full/cnn_hyperparam_search.csv) | [PNG](outputs/cnn_full/cnn_first_layer_kernels.png) |
+
+
+## Task 2 — CNN size, overfitting, and regularization
+
+[`task2.py`](task2.py) compares four CIFAR-10 classifiers on the same stratified split within each run. The configurations are a small CNN (68,194 parameters), a large CNN (240,058 parameters), the large CNN with dropout (`p=0.5`), and the large CNN with L2 weight decay (`0.001`). The official test set was held out.
+
+Overfitting onset was recorded at the start of the first three consecutive epochs in which validation loss was at least `0.05` higher and training loss at least `0.05` lower than at the epoch with the lowest validation loss so far.
+
+To reproduce the main run on CPU, use the same dependencies listed for Task 1. The command below saves the new results in a separate folder.
+
+```bash
+python task2.py --device cpu --train-size 15000 --val-size 5000 \
+  --epochs 30 --out-dir outputs/task2_reproduction
+```
+
+| Run | Training / validation images | Epochs | Plot | Metrics | Summary |
+| --- | ---: | ---: | --- | --- | --- |
+| Initial | 6,000 / 3,000 | 24 | [PNG](outputs/task2/run1_6k_24epochs/learning_curves.png) | [CSV](outputs/task2/run1_6k_24epochs/learning_curves.csv) | [JSON](outputs/task2/run1_6k_24epochs/summary.json) |
+| Main | 15,000 / 5,000 | 30 | [PNG](outputs/task2/run2_15k_30epochs/learning_curves.png) | [CSV](outputs/task2/run2_15k_30epochs/learning_curves.csv) | [JSON](outputs/task2/run2_15k_30epochs/summary.json) |
+| Follow-up | 25,000 / 10,000 | 30 | [PNG](outputs/task2/run3_25k_30epochs/learning_curves.png) | [CSV](outputs/task2/run3_25k_30epochs/learning_curves.csv) | [JSON](outputs/task2/run3_25k_30epochs/summary.json) |
+
+In the main run, the large CNN with dropout had the highest final validation accuracy (75.56%) and lowest final validation loss (0.839). It also led on both metrics in the follow-up run.
