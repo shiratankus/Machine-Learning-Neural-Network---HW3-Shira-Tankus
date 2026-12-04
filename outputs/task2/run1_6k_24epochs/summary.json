@@ -1,0 +1,131 @@
+{
+  "seed": 42,
+  "epochs": 24,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "train_size": 6000,
+  "val_size": 3000,
+  "device": "cpu",
+  "threads_per_job": 4,
+  "requested_jobs": 4,
+  "loss_change_threshold": 0.05,
+  "patience": 3,
+  "experiments": [
+    {
+      "name": "Small CNN",
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "parameters": 68194,
+      "overfitting": {
+        "onset_epoch": 12,
+        "confirmation_epoch": 14,
+        "reference_epoch": 10
+      },
+      "best_val_loss_epoch": 10,
+      "best_val_loss": 1.1045812397003174,
+      "best_val_accuracy_epoch": 22,
+      "best_val_accuracy": 0.6526666666666666,
+      "final_epoch": {
+        "experiment": "Small CNN",
+        "epoch": 24,
+        "train_loss": 0.018824496070543924,
+        "val_loss": 1.2789173631668092,
+        "train_accuracy": 1.0,
+        "val_accuracy": 0.6456666666666667
+      },
+      "final_accuracy_gap": 0.3543333333333333,
+      "final_val_loss_above_minimum": 0.17433612346649174
+    },
+    {
+      "name": "Large CNN",
+      "channels": [
+        48,
+        96,
+        192
+      ],
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "parameters": 240058,
+      "overfitting": {
+        "onset_epoch": 20,
+        "confirmation_epoch": 22,
+        "reference_epoch": 5
+      },
+      "best_val_loss_epoch": 5,
+      "best_val_loss": 1.0753666383425395,
+      "best_val_accuracy_epoch": 19,
+      "best_val_accuracy": 0.6836666666666666,
+      "final_epoch": {
+        "experiment": "Large CNN",
+        "epoch": 24,
+        "train_loss": 0.004290602423250675,
+        "val_loss": 1.1509615926742554,
+        "train_accuracy": 1.0,
+        "val_accuracy": 0.6776666666666666
+      },
+      "final_accuracy_gap": 0.32233333333333336,
+      "final_val_loss_above_minimum": 0.07559495433171581
+    },
+    {
+      "name": "Large CNN + dropout",
+      "channels": [
+        48,
+        96,
+        192
+      ],
+      "dropout": 0.5,
+      "weight_decay": 0.0,
+      "parameters": 240058,
+      "overfitting": {
+        "onset_epoch": 19,
+        "confirmation_epoch": 21,
+        "reference_epoch": 15
+      },
+      "best_val_loss_epoch": 15,
+      "best_val_loss": 1.0419728892644247,
+      "best_val_accuracy_epoch": 24,
+      "best_val_accuracy": 0.6826666666666666,
+      "final_epoch": {
+        "experiment": "Large CNN + dropout",
+        "epoch": 24,
+        "train_loss": 0.06771427394946417,
+        "val_loss": 1.1084711387952169,
+        "train_accuracy": 0.9921666666666666,
+        "val_accuracy": 0.6826666666666666
+      },
+      "final_accuracy_gap": 0.3095,
+      "final_val_loss_above_minimum": 0.0664982495307922
+    },
+    {
+      "name": "Large CNN + weight decay",
+      "channels": [
+        48,
+        96,
+        192
+      ],
+      "dropout": 0.0,
+      "weight_decay": 0.001,
+      "parameters": 240058,
+      "overfitting": null,
+      "best_val_loss_epoch": 16,
+      "best_val_loss": 1.0430541847546895,
+      "best_val_accuracy_epoch": 20,
+      "best_val_accuracy": 0.6836666666666666,
+      "final_epoch": {
+        "experiment": "Large CNN + weight decay",
+        "epoch": 24,
+        "train_loss": 0.015316660220424334,
+        "val_loss": 1.1204893126487732,
+        "train_accuracy": 1.0,
+        "val_accuracy": 0.6636666666666666
+      },
+      "final_accuracy_gap": 0.3363333333333334,
+      "final_val_loss_above_minimum": 0.07743512789408369
+    }
+  ]
+}
