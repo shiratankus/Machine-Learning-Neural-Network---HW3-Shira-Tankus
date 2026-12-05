@@ -44,3 +44,29 @@ python task2.py --device cpu --train-size 15000 --val-size 5000 \
 | Follow-up | 25,000 / 10,000 | 30 | [PNG](outputs/task2/run3_25k_30epochs/learning_curves.png) | [CSV](outputs/task2/run3_25k_30epochs/learning_curves.csv) | [JSON](outputs/task2/run3_25k_30epochs/summary.json) |
 
 In the main run, the large CNN with dropout had the highest final validation accuracy (75.56%) and lowest final validation loss (0.839). It also led on both metrics in the follow-up run.
+
+
+## Task 3 — CIFAR-10 data augmentation
+
+[`task3.py`](task3.py) compares the Part 1 CNN trained with and without
+data augmentation. Both conditions use the same 50,000 source images and
+100,000 training examples per epoch for 15 epochs. In the clean condition,
+each original is presented twice. In the augmented condition, each
+original is presented once, alongside one randomly transformed version.
+The five transformations are random cropping, rotation, zooming and
+resizing, horizontal flipping, and vertical flipping.
+
+On the unaugmented CIFAR-10 test set, accuracy increased from **78.25%**
+to **79.93%** with augmentation, a gain of **1.68 percentage points**.
+
+- [Augmentation examples](outputs/task3/augmentation_examples.png)
+- [Test confusion matrices](outputs/task3/test_confusion_matrices.png)
+- [Summary and per-class results](outputs/task3/summary.json)
+
+To reproduce the comparison on CPU with the dependencies listed for Task 1:
+
+```bash
+python task3.py --device cpu --train-size 50000 --epochs 15 \
+  --threads 8 --out-dir outputs/task3_reproduction
+```
+
