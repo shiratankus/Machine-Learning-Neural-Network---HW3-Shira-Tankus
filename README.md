@@ -82,9 +82,9 @@ for the Part 1 CNN and **57.98%** for the Part 1 MLP. The hybrid gained
 2.67 percentage points over the CNN with about 6.9 times as many
 trainable parameters. The baseline scores are from the saved Part 1 runs.
 
-[Architecture diagram](outputs/task4/architecture.png) ·
-[Comparison table](outputs/task4/comparison.csv) ·
-[Training and test summary](outputs/task4/summary.json)
+- [Architecture diagram](outputs/task4/architecture.png)
+- [Comparison table](outputs/task4/comparison.csv)
+- [Training and test summary](outputs/task4/summary.json)
 
 To reproduce the hybrid run on CPU with the Task 1 dependencies:
 
