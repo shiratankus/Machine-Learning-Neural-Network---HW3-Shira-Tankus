@@ -1,0 +1,4 @@
+model,parameters,test_accuracy
+Part 1 MLP,3679754,0.5798
+Part 1 CNN,68194,0.7467
+Hybrid CNN–MLP,470434,0.7734

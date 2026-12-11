@@ -1,0 +1,106 @@
+{
+  "device": "cpu",
+  "seed": 42,
+  "epochs": 15,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "dropout": 0.2,
+  "train_images": 50000,
+  "test_images": 10000,
+  "hybrid_test_loss": 0.7135011409759522,
+  "comparison": [
+    {
+      "model": "Part 1 MLP",
+      "parameters": 3679754,
+      "test_accuracy": 0.5798
+    },
+    {
+      "model": "Part 1 CNN",
+      "parameters": 68194,
+      "test_accuracy": 0.7467
+    },
+    {
+      "model": "Hybrid CNN\u2013MLP",
+      "parameters": 470434,
+      "test_accuracy": 0.7734
+    }
+  ],
+  "training_history": [
+    {
+      "epoch": 1,
+      "loss": 1.2320945642471313,
+      "accuracy": 0.56256
+    },
+    {
+      "epoch": 2,
+      "loss": 0.9027701435661316,
+      "accuracy": 0.68504
+    },
+    {
+      "epoch": 3,
+      "loss": 0.7940222172546386,
+      "accuracy": 0.7228
+    },
+    {
+      "epoch": 4,
+      "loss": 0.7270639592170716,
+      "accuracy": 0.7469
+    },
+    {
+      "epoch": 5,
+      "loss": 0.6665263974761962,
+      "accuracy": 0.76818
+    },
+    {
+      "epoch": 6,
+      "loss": 0.6243778351593018,
+      "accuracy": 0.78252
+    },
+    {
+      "epoch": 7,
+      "loss": 0.5872733518218994,
+      "accuracy": 0.7955
+    },
+    {
+      "epoch": 8,
+      "loss": 0.5558403662490845,
+      "accuracy": 0.80526
+    },
+    {
+      "epoch": 9,
+      "loss": 0.5235693053627014,
+      "accuracy": 0.81692
+    },
+    {
+      "epoch": 10,
+      "loss": 0.5068044729423523,
+      "accuracy": 0.82294
+    },
+    {
+      "epoch": 11,
+      "loss": 0.4725673829460144,
+      "accuracy": 0.83578
+    },
+    {
+      "epoch": 12,
+      "loss": 0.4539103553390503,
+      "accuracy": 0.84116
+    },
+    {
+      "epoch": 13,
+      "loss": 0.43573764372825624,
+      "accuracy": 0.84558
+    },
+    {
+      "epoch": 14,
+      "loss": 0.4128902463722229,
+      "accuracy": 0.85456
+    },
+    {
+      "epoch": 15,
+      "loss": 0.3987373287773132,
+      "accuracy": 0.85942
+    }
+  ]
+}
